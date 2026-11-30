@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://cu45mgjbx2y53"]
+
+[ext_resource type="PackedScene" uid="uid://br4v0w6mtkhmq" path="res://Bird.tscn" id="1_glv2v"]
+[ext_resource type="Script" uid="uid://udln5cycg611" path="res://Main.gd" id="1_uu6xs"]
+[ext_resource type="AudioStream" uid="uid://tyxia1rth4tp" path="res://pickupCoin.wav" id="3_cm0pq"]
+[ext_resource type="FontFile" uid="uid://cesk67dvg8qdl" path="res://LilitaOne-Regular.ttf" id="3_trn2v"]
+[ext_resource type="AudioStream" uid="uid://dvypleoek40v0" path="res://hitHurt.wav" id="4_fos0i"]
+[ext_resource type="Texture2D" uid="uid://mlf3ls1851o" path="res://background.png" id="5_fos0i"]
+[ext_resource type="Texture2D" uid="uid://dkao5trbq3jjp" path="res://clouds.png" id="6_3dxm6"]
+[ext_resource type="Script" uid="uid://b2fcaj381h0ad" path="res://Clouds.gd" id="6_lgr22"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_trn2v"]
+font = ExtResource("3_trn2v")
+font_size = 72
+outline_size = 10
+outline_color = Color(0.23529412, 0.15686275, 0.078431375, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.5019608)
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wkp8b"]
+font = ExtResource("3_trn2v")
+font_size = 40
+outline_size = 10
+outline_color = Color(0.23529412, 0.15686275, 0.078431375, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.5019608)
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lgr22"]
+font = ExtResource("3_trn2v")
+font_size = 64
+font_color = Color(1, 0.8392157, 0.2, 1)
+outline_size = 12
+outline_color = Color(0.23529412, 0.15686275, 0.078431375, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.5019608)
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="LabelSettings" id="LabelSettings_03owx"]
+font = ExtResource("3_trn2v")
+font_size = 30
+outline_size = 8
+outline_color = Color(0.23529412, 0.15686275, 0.078431375, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.5019608)
+shadow_offset = Vector2(0, 4)
+
+[node name="Main" type="Node2D" unique_id=1679721972]
+script = ExtResource("1_uu6xs")
+
+[node name="Bird" parent="." unique_id=896575719 instance=ExtResource("1_glv2v")]
+position = Vector2(120, 400)
+
+[node name="Pipes" type="Node2D" parent="." unique_id=392071186]
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1997812057]
+wait_time = 1.7999999999999998
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1218212062]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=1938163984]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "0"
+label_settings = SubResource("LabelSettings_trn2v")
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="CanvasLayer" unique_id=1951119512]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+label_settings = SubResource("LabelSettings_wkp8b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VolumeMeter" type="ProgressBar" parent="CanvasLayer" unique_id=1788690559]
+offset_left = 20.0
+offset_top = 760.0
+offset_right = 220.0
+offset_bottom = 776.0
+max_value = 1.0
+show_percentage = false
+
+[node name="TitleLabel" type="Label" parent="CanvasLayer" unique_id=112675313]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 140.0
+offset_bottom = 163.0
+grow_horizontal = 2
+text = "SCREAMY BIRD"
+label_settings = SubResource("LabelSettings_lgr22")
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="CanvasLayer" unique_id=1223376934]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 560.0
+offset_bottom = 583.0
+grow_horizontal = 2
+text = "Make a sound to start!"
+label_settings = SubResource("LabelSettings_03owx")
+horizontal_alignment = 1
+
+[node name="ScoreSound" type="AudioStreamPlayer" parent="." unique_id=683495537]
+stream = ExtResource("3_cm0pq")
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=927297576]
+stream = ExtResource("4_fos0i")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=772792473]
+z_index = -10
+position = Vector2(240, 400)
+scale = Vector2(0.741, 0.741)
+texture = ExtResource("5_fos0i")
+
+[node name="Clouds" type="Node2D" parent="." unique_id=1452853943]
+z_index = -5
+script = ExtResource("6_lgr22")
+
+[node name="Cloud1" type="Sprite2D" parent="Clouds" unique_id=2003395609]
+position = Vector2(-471, 0)
+scale = Vector2(0.741, 0.741)
+texture = ExtResource("6_3dxm6")
+centered = false
+
+[node name="Cloud2" type="Sprite2D" parent="Clouds" unique_id=526549005]
+position = Vector2(951, 0)
+scale = Vector2(0.741, 0.741)
+texture = ExtResource("6_3dxm6")
+centered = false
