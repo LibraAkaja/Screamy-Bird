@@ -5,11 +5,11 @@ A Flappy Bird-style game where **your voice flies the bird**. No tapping: talk, 
 Built with **Godot 4** and GDScript. Runs on Windows, Android and in the browser.
 
 <p align="center">
-  <img src="screenshot1.png" alt="Screamy Bird Gameplay" width="100%">
+  <img src="Screenshot1.png" alt="Screamy Bird Gameplay" width="100%">
 </p>
 
 <p align="center">
-  <img src="screenshot2.png" alt="Screamy Bird Gameplay" width="100%">
+  <img src="Screenshot2.png" alt="Screamy Bird Gameplay" width="100%">
 </p>
 
 ## Play
